@@ -1,0 +1,183 @@
+{
+  "part1": [
+    {
+      "question": "A 2 km pixel covers how many times the ground area of a 1 km pixel?",
+      "type": "numeric",
+      "answers": [
+        {"type": "value", "value": 4, "correct": true, "feedback": "Right: halving the pixel width cuts the area by a factor of 4, and that factor drives most of what follows."},
+        {"type": "value", "value": 2, "correct": false, "feedback": "Twice as wide, but also twice as tall."},
+        {"type": "default", "feedback": "Think about both dimensions: width and height each double."}
+      ]
+    },
+    {
+      "question": "To simulate a 2 km sensor from 1 km data, why do we average radiance rather than brightness temperature?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "A detector collects energy, so a big pixel measures the mean radiance; because the Planck function is nonlinear, averaging BT underestimates hot sub-pixel features", "correct": true, "feedback": "Correct. The difference map showed the biggest gap right at the fires."},
+        {"answer": "It makes no difference; the two give the same answer", "correct": false, "feedback": "Look again at the radiance-average minus BT-average map: it is largest at hot spots."},
+        {"answer": "Radiance averaging is faster to compute", "correct": false, "feedback": "Speed isn't the reason; physics is."},
+        {"answer": "Brightness temperature can't be averaged because it has units of kelvin", "correct": false, "feedback": "You can average kelvins; the problem is that it isn't what the sensor physically measures."}
+      ]
+    },
+    {
+      "question": "Over Europe (or the northern US for GXI), a pixel described as '1 km' is usually:",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "Larger than 1 km, mostly stretched north-south, because the view zenith angle is large", "correct": true, "feedback": "Yes. The nominal size applies at the sub-satellite point."},
+        {"answer": "Exactly 1 km everywhere on the disk", "correct": false, "feedback": "Check the pixel-size cell: the ground size grows with view zenith angle."},
+        {"answer": "Smaller than 1 km, because it is closer to the pole", "correct": false, "feedback": "The opposite: oblique viewing makes the footprint bigger."}
+      ]
+    }
+  ],
+  "part2": [
+    {
+      "question": "For a tiny, hot fire inside a pixel, which band's brightness temperature rises more?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "3.8 µm", "correct": true, "feedback": "Right. Near 3.8 µm the Planck function rises steeply with temperature, so a little very hot area adds a lot of radiance."},
+        {"answer": "10.5 µm", "correct": false, "feedback": "Look at the blue curves: the 10.5 µm response is much weaker."},
+        {"answer": "Both rise by the same amount", "correct": false, "feedback": "The plot shows a large difference between the bands; that difference is the basis of fire detection."}
+      ]
+    },
+    {
+      "question": "A fire fills 0.002 (0.2%) of a 1 km pixel. What fraction of a 2 km pixel does the same fire fill? (Enter a decimal.)",
+      "type": "numeric",
+      "precision": 2,
+      "answers": [
+        {"type": "range", "range": [0.000499, 0.000501], "correct": true, "feedback": "Correct: 0.0005, a quarter as much, so its BT signal is much weaker."},
+        {"type": "range", "range": [0.000999, 0.001001], "correct": false, "feedback": "That divides by 2. The 2 km pixel has 4 times the area."},
+        {"type": "default", "feedback": "Divide by the area ratio between a 2 km and a 1 km pixel."}
+      ]
+    },
+    {
+      "question": "Which of these make a small fire easier to detect? (Select all that apply.)",
+      "type": "many_choice",
+      "answers": [
+        {"answer": "Smaller pixels", "correct": true, "feedback": "Yes: the fire fills a larger fraction of the pixel."},
+        {"answer": "A hotter fire", "correct": true, "feedback": "Yes: the 3.8 µm radiance rises steeply with fire temperature."},
+        {"answer": "A cooler background, such as at night", "correct": true, "feedback": "Yes: the same added radiance stands out more against a cooler background."},
+        {"answer": "A larger view zenith angle", "correct": false, "feedback": "No: oblique views make pixels bigger, which dilutes the fire."},
+        {"answer": "Averaging brightness temperatures over more pixels", "correct": false, "feedback": "No: averaging dilutes the fire signal."}
+      ]
+    }
+  ],
+  "part3": [
+    {
+      "question": "Degrading to 2 km cut the number of fire detections much more than it cut the total FRP. Why?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "FRP scales linearly with radiance, so it adds up across pixel sizes; the missed fires were mostly small, low-FRP fires", "correct": true, "feedback": "Correct. Large fires dominate total FRP and are seen at both resolutions."},
+        {"answer": "The 2 km data are better calibrated", "correct": false, "feedback": "The degraded data use the same calibration as the 1 km data."},
+        {"answer": "FRP doesn't depend on pixel area", "correct": false, "feedback": "Pixel area is in the formula; the bigger area offsets the smaller radiance excess."}
+      ]
+    },
+    {
+      "question": "Why can a 1 km pixel saturate at 3.8 µm on a fire that a 2 km pixel does not saturate on?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "The fire fills a larger fraction of the 1 km pixel, so the pixel's mean radiance is higher", "correct": true, "feedback": "Right. Finer resolution means less dilution, which also means higher peak radiances."},
+        {"answer": "1 km detectors are more sensitive to heat", "correct": false, "feedback": "Sensitivity per unit radiance isn't the point; it's the higher mean radiance in the smaller footprint."},
+        {"answer": "Saturation only happens at night", "correct": false, "feedback": "Large fires can saturate at any time of day."}
+      ]
+    },
+    {
+      "question": "With the MIR method, FRP = A × (σ / a) × ΔL. For a 1 km² pixel (A = 1e6 m²), a = 3.0e-9 W m-2 sr-1 µm-1 K-4, σ = 5.67e-8 W m-2 K-4, and a radiance excess ΔL = 4 W m-2 sr-1 µm-1, what is the FRP in MW?",
+      "type": "numeric",
+      "precision": 3,
+      "answers": [
+        {"type": "range", "range": [74.0, 77.5], "correct": true, "feedback": "Correct: 1e6 × 18.9 × 4 ≈ 75.6e6 W ≈ 76 MW."},
+        {"type": "default", "feedback": "Compute σ / a first (about 18.9), then multiply by A and ΔL, and convert W to MW."}
+      ]
+    }
+  ],
+  "part4": [
+    {
+      "question": "Why is the overshooting top's minimum 10.5 µm BT warmer in the 2 km data?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "The OT is only a few km across, so a 2 km pixel mixes its cold radiance with the warmer anvil around it", "correct": true, "feedback": "Right. The coldest part is averaged away."},
+        {"answer": "The 2 km image was taken at a different time", "correct": false, "feedback": "The degraded version is the same scan at the same time."},
+        {"answer": "The 10.5 µm band is calibrated differently at 2 km", "correct": false, "feedback": "Same calibration; only the pixel size changed."}
+      ]
+    },
+    {
+      "question": "At 1 km an OT is 208 K with a 219 K anvil around it. At 2 km its minimum warms to 213 K and the anvil stays at 219 K. How many kelvin colder than the anvil is it at 2 km?",
+      "type": "numeric",
+      "precision": 2,
+      "answers": [
+        {"type": "value", "value": 6, "correct": true, "feedback": "Right: 6 K, which now fails the 6.5 K test, so this OT would be missed at 2 km even though it is still below 215 K."},
+        {"type": "value", "value": 11, "correct": false, "feedback": "That's the 1 km difference. Use the 2 km minimum."},
+        {"type": "default", "feedback": "Subtract the 2 km OT minimum from the anvil mean."}
+      ]
+    },
+    {
+      "question": "High 3.8 µm reflectance on a thunderstorm top usually indicates:",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "Many small ice particles, often produced by a strong updraft", "correct": true, "feedback": "Correct. Small ice crystals reflect strongly at 3.8 µm."},
+        {"answer": "Large hailstones at the cloud top", "correct": false, "feedback": "Large particles absorb more at 3.8 µm and reflect less."},
+        {"answer": "A very warm cloud top", "correct": false, "feedback": "We removed the thermal part using the 10.5 µm BT; what's left is reflected sunlight."}
+      ]
+    }
+  ],
+  "part5": [
+    {
+      "question": "At night, why is BT10.5 − BT3.8 positive over fog and low stratus?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "Small water droplets have a lower emissivity at 3.8 µm than at 10.5 µm, so the 3.8 µm BT is colder", "correct": true, "feedback": "Correct."},
+        {"answer": "Fog reflects moonlight at 3.8 µm", "correct": false, "feedback": "Reflected moonlight is negligible at 3.8 µm."},
+        {"answer": "Fog is warmer than the ground", "correct": false, "feedback": "That can happen, but it would raise both bands; the difference comes from emissivity."}
+      ]
+    },
+    {
+      "question": "Why doesn't this night-time test work as-is in daytime?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "Reflected sunlight adds to the 3.8 µm signal, so BT3.8 rises and the difference turns negative over water clouds", "correct": true, "feedback": "Right. That's why daytime fog detection uses different tests."},
+        {"answer": "Fog always burns off by sunrise", "correct": false, "feedback": "Fog often persists well into the day; the problem is the solar contribution at 3.8 µm."},
+        {"answer": "The 10.5 µm band doesn't work in daylight", "correct": false, "feedback": "10.5 µm is purely thermal and works day and night."}
+      ]
+    },
+    {
+      "question": "Which fog features suffer most at 2 km compared with 1 km? (Select all that apply.)",
+      "type": "many_choice",
+      "answers": [
+        {"answer": "Narrow valley fog", "correct": true, "feedback": "Yes: valleys a km or two wide are mixed with clear ground."},
+        {"answer": "Fog edges", "correct": true, "feedback": "Yes: edge pixels are partly foggy, which blurs the boundary."},
+        {"answer": "The interior of a large fog-filled basin", "correct": false, "feedback": "Large uniform areas look about the same at both resolutions."},
+        {"answer": "Estimates of total fog area", "correct": true, "feedback": "Yes: partly foggy pixels make the area depend strongly on the threshold."}
+      ]
+    }
+  ],
+  "part6": [
+    {
+      "question": "If noise is independent from pixel to pixel, averaging 2×2 pixels multiplies the noise standard deviation by what factor? (Enter a decimal.)",
+      "type": "numeric",
+      "precision": 2,
+      "answers": [
+        {"type": "value", "value": 0.5, "correct": true, "feedback": "Correct: σ/√4 = σ/2. Compare with the ratio printed by the noise cell."},
+        {"type": "value", "value": 0.25, "correct": false, "feedback": "That divides by 4; noise averages down with the square root of the number of samples."},
+        {"type": "default", "feedback": "Averaging N independent samples divides σ by √N. Here N = 4."}
+      ]
+    },
+    {
+      "question": "A 12 km tall cloud top is viewed at a view zenith angle of 55°. Using h·tan(VZA), about how far is it displaced, in km?",
+      "type": "numeric",
+      "precision": 3,
+      "answers": [
+        {"type": "range", "range": [16.5, 17.8], "correct": true, "feedback": "Correct: 12 × tan(55°) ≈ 17 km, which is about 17 pixels at 1 km."},
+        {"type": "default", "feedback": "tan(55°) is about 1.43; multiply by 12 km."}
+      ]
+    },
+    {
+      "question": "Why does parallax become more of a practical problem with 1 km pixels than with 2 km pixels?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "The displacement in km is the same, but it spans twice as many pixels, which matters when aligning storms with radar, lightning or ground reports", "correct": true, "feedback": "Right. Finer pixels make the misplacement more visible and more consequential."},
+        {"answer": "Higher-resolution sensors view the Earth at a steeper angle", "correct": false, "feedback": "The viewing geometry is the same; only the pixel size changes."},
+        {"answer": "Parallax is caused by pixel size", "correct": false, "feedback": "Parallax comes from cloud height and view angle, not pixel size."}
+      ]
+    }
+  ]
+}

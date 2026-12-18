@@ -1,0 +1,212 @@
+{
+  "part1": [
+    {
+      "question": "Why is the 0.865 µm band used as the reference for the 0.914 µm band?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "It is a nearby window: surfaces and clouds reflect about the same at both wavelengths, so the ratio cancels them and isolates water vapor absorption", "correct": true, "feedback": "Correct. Being close in wavelength is what makes the cancellation work."},
+        {"answer": "It is the most strongly absorbing water vapor band", "correct": false, "feedback": "The opposite: 0.865 µm is chosen because it barely absorbs."},
+        {"answer": "It has the finest spatial resolution", "correct": false, "feedback": "Both FCI bands are 1 km; resolution isn't the reason."},
+        {"answer": "It measures the surface temperature", "correct": false, "feedback": "Both are solar reflectance bands; neither measures temperature."}
+      ]
+    },
+    {
+      "question": "At a single wavelength obeying Beer–Lambert, the transmittance through some water vapor is 0.8. What is it if the water vapor doubles? (Enter a decimal.)",
+      "type": "numeric",
+      "precision": 2,
+      "answers": [
+        {"type": "range", "range": [0.635, 0.645], "correct": true, "feedback": "Correct: 0.8² = 0.64. Doubling the optical depth squares the transmittance."},
+        {"type": "range", "range": [0.595, 0.605], "correct": false, "feedback": "That subtracts linearly. Beer–Lambert is exponential, so the transmittance is squared."},
+        {"type": "default", "feedback": "T = exp(-τ). Doubling τ gives exp(-2τ) = T²."}
+      ]
+    },
+    {
+      "question": "Averaged over the 0.914 µm band, why does transmittance fall more slowly with water vapor than pure Beer–Lambert (so b < 1)?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "The most strongly absorbing wavelengths saturate first, while weaker parts of the band keep transmitting", "correct": true, "feedback": "Right. That's why a power law in (W·m) fits better than a simple exponential."},
+        {"answer": "Water vapor becomes more transparent when there is more of it", "correct": false, "feedback": "Each wavelength still follows Beer–Lambert; the band average behaves differently."},
+        {"answer": "Clouds always block the strongest absorption", "correct": false, "feedback": "The effect appears in clear skies too; it comes from averaging across the band."}
+      ]
+    }
+  ],
+  "part2": [
+    {
+      "question": "In the ratio image R0.91/R0.86, a darker (lower) ratio means:",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "More water vapor along the light path", "correct": true, "feedback": "Correct: more absorption at 0.914 µm lowers the ratio."},
+        {"answer": "Less water vapor along the light path", "correct": false, "feedback": "Less vapor means less absorption and a ratio closer to 1."},
+        {"answer": "A darker surface", "correct": false, "feedback": "The ratio cancels most of the surface brightness; that's why we use it."}
+      ]
+    },
+    {
+      "question": "Besides water vapor, what else can change the ratio? (Select all that apply.)",
+      "type": "many_choice",
+      "answers": [
+        {"answer": "The surface's spectral slope between 0.865 and 0.914 µm", "correct": true, "feedback": "Yes: bare soil, for example, is slightly brighter at 0.914 µm."},
+        {"answer": "Sun and view angles", "correct": true, "feedback": "Yes: they set the path length (Part 3)."},
+        {"answer": "Cloud-top height", "correct": true, "feedback": "Yes: over a cloud, only the vapor above the top absorbs (Part 6)."},
+        {"answer": "The 10.5 µm brightness temperature", "correct": false, "feedback": "That's a thermal band; it doesn't affect solar reflectance at 0.9 µm."}
+      ]
+    },
+    {
+      "question": "Why does this technique work only in daytime?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "It measures absorption of reflected sunlight", "correct": true, "feedback": "Correct. No sunlight, no signal."},
+        {"answer": "Water vapor condenses at night", "correct": false, "feedback": "Water vapor is still there at night; the problem is the missing light source."},
+        {"answer": "The satellite turns these bands off at night", "correct": false, "feedback": "The bands may still be scanned, but there is no reflected sunlight to measure."}
+      ]
+    }
+  ],
+  "part3": [
+    {
+      "question": "What is the air mass factor m for a solar zenith angle of 60° and a nadir view (VZA = 0°)?",
+      "type": "numeric",
+      "precision": 2,
+      "answers": [
+        {"type": "value", "value": 3, "correct": true, "feedback": "Correct: 1/cos60° + 1/cos0° = 2 + 1 = 3."},
+        {"type": "value", "value": 2, "correct": false, "feedback": "That's an overhead sun. cos(60°) = 0.5, so the solar path alone contributes 2."},
+        {"type": "default", "feedback": "m = 1/cos(SZA) + 1/cos(VZA)."}
+      ]
+    },
+    {
+      "question": "Two pixels have the same TPW. One is near the sub-satellite point and one is near the edge of the disk. Which has the lower ratio?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "The one near the edge of the disk", "correct": true, "feedback": "Right: a longer slant path means more absorption."},
+        {"answer": "The one near the sub-satellite point", "correct": false, "feedback": "Near nadir the path is shortest, so absorption is weakest."},
+        {"answer": "They are the same, because TPW is the same", "correct": false, "feedback": "The ratio depends on the vapor along the slant path, W × m, not just on W."}
+      ]
+    },
+    {
+      "question": "Why does the retrieval get harder near the limb or at low sun?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "Very long paths push the band toward saturation, so the ratio changes little with W, and small errors become large TPW errors", "correct": true, "feedback": "Correct. Large pixels and curvature effects add to the problem."},
+        {"answer": "The water vapor is colder there", "correct": false, "feedback": "Temperature isn't the issue for this solar-absorption method."},
+        {"answer": "The 0.865 µm band stops working", "correct": false, "feedback": "The window band is still fine; it's the absorbing band that saturates."}
+      ]
+    }
+  ],
+  "part4": [
+    {
+      "question": "Why do we fit a straight line to ln(-ln ratio) against ln(W·m)?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "Taking logs twice turns the power law -ln(ratio) = k (W m)^b into a straight line, with slope b and intercept ln k", "correct": true, "feedback": "Correct. A simple linear fit then gives both parameters."},
+        {"answer": "Logarithms remove the effect of clouds", "correct": false, "feedback": "Clouds are removed with a mask, not with logarithms."},
+        {"answer": "It's the only way numpy can fit data", "correct": false, "feedback": "numpy can fit curves directly; the log form is just simple and robust."}
+      ]
+    },
+    {
+      "question": "Why did we test the retrieval on pixels that were not used in the fit?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "Errors measured on the training pixels are optimistic; held-back pixels give an honest estimate", "correct": true, "feedback": "Right. Using blocks rather than single pixels also limits leakage between neighbouring, correlated pixels."},
+        {"answer": "The fit can't run on all the pixels at once", "correct": false, "feedback": "It could; the split is about honest evaluation."},
+        {"answer": "Test pixels have no clouds", "correct": false, "feedback": "Clouds are excluded from both halves by the clear-land mask."}
+      ]
+    },
+    {
+      "question": "Compared with IR-based TPW, what is the main strength of the near-IR ratio method?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "It responds directly to moisture near the surface, where IR methods have little thermal contrast to work with", "correct": true, "feedback": "Correct, which is why it shows sharp boundary-layer moisture gradients."},
+        {"answer": "It works at night", "correct": false, "feedback": "No: it needs reflected sunlight."},
+        {"answer": "It works equally well over open ocean", "correct": false, "feedback": "Dark ocean is its weak spot (Part 5)."}
+      ]
+    }
+  ],
+  "part5": [
+    {
+      "question": "Why is the retrieval so noisy over dark open ocean?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "Both reflectances are tiny, so the ratio of two small, noisy numbers is very noisy", "correct": true, "feedback": "Correct. Sunglint makes the ocean bright, which is why it helps."},
+        {"answer": "There is no water vapor over the ocean", "correct": false, "feedback": "There is often plenty of water vapor over the ocean."},
+        {"answer": "Ocean water absorbs at 0.914 µm but not at 0.865 µm", "correct": false, "feedback": "Liquid water absorbs a bit more toward longer wavelengths, but the main problem is low signal."}
+      ]
+    },
+    {
+      "question": "Bare soil is slightly brighter at 0.914 µm than at 0.865 µm. If the retrieval assumes a flat surface, bare-soil TPW will be biased:",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "Dry (too low)", "correct": true, "feedback": "Right: the extra brightness raises the ratio, which looks like less absorption."},
+        {"answer": "Moist (too high)", "correct": false, "feedback": "A higher ratio looks like less absorption, so less vapor."},
+        {"answer": "Not at all", "correct": false, "feedback": "Look at the bare-ground box in the plot."}
+      ]
+    },
+    {
+      "question": "Where is this simple retrieval most trustworthy? (Select all that apply.)",
+      "type": "many_choice",
+      "answers": [
+        {"answer": "Clear, vegetated land in daytime", "correct": true, "feedback": "Yes: bright, spectrally flat and well lit."},
+        {"answer": "Ocean in sunglint", "correct": true, "feedback": "Yes: glint makes the water bright enough for a clean ratio."},
+        {"answer": "Dark open ocean away from glint", "correct": false, "feedback": "No: the signal is too small."},
+        {"answer": "Any surface at night", "correct": false, "feedback": "No: no sunlight, no signal."}
+      ]
+    }
+  ],
+  "part6": [
+    {
+      "question": "Over a very high cloud top, the ratio is close to 1. Why?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "Almost all the water vapor is below the cloud top, so little absorption happens along the path", "correct": true, "feedback": "Correct. Most water vapor is in the lowest few km."},
+        {"answer": "Ice doesn't reflect at 0.914 µm", "correct": false, "feedback": "Clouds reflect well at both wavelengths."},
+        {"answer": "The cloud is too cold", "correct": false, "feedback": "Temperature doesn't enter this solar-absorption measurement."}
+      ]
+    },
+    {
+      "question": "The water vapor above a cloud is 5 mm and the total column nearby is 40 mm. With a scale height H = 2 km, about how high is the cloud top in km? (z = -H ln(W_above / W_total))",
+      "type": "numeric",
+      "precision": 3,
+      "answers": [
+        {"type": "range", "range": [4.0, 4.3], "correct": true, "feedback": "Correct: -2 × ln(1/8) = 2 × 2.08 ≈ 4.2 km."},
+        {"type": "default", "feedback": "ln(5/40) = ln(0.125) ≈ -2.08; multiply by -2 km."}
+      ]
+    },
+    {
+      "question": "With real data, why are water-vapor cloud-top heights often biased low?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "Sunlight scatters inside the cloud before leaving it, adding path and absorption, which looks like more vapor above the cloud", "correct": true, "feedback": "Right. In-cloud scattering makes the cloud appear lower."},
+        {"answer": "The IR heights are always too high", "correct": false, "feedback": "IR heights have their own issues, but the water-vapor method has this specific low bias."},
+        {"answer": "Clouds contain no water vapor", "correct": false, "feedback": "Clouds are saturated, so there is plenty of vapor inside them, which adds to the absorption."}
+      ]
+    }
+  ],
+  "part7": [
+    {
+      "question": "Why did the 6.3 µm water vapor band show little of the low-level moisture boundary?",
+      "type": "multiple_choice",
+      "answers": [
+        {"answer": "Its weighting function peaks in the upper troposphere, so it barely senses moisture near the ground", "correct": true, "feedback": "Correct. 7.3 µm peaks lower and may show a hint; the near-IR ratio sees the whole column."},
+        {"answer": "The band is too coarse in resolution", "correct": false, "feedback": "Resolution isn't the main issue; it's the altitude the band senses."},
+        {"answer": "Water vapor doesn't absorb at 6.3 µm", "correct": false, "feedback": "It absorbs very strongly, which is exactly why the band only sees high up."}
+      ]
+    },
+    {
+      "question": "A boundary moves 18 km in 30 minutes. What is its speed in m/s?",
+      "type": "numeric",
+      "precision": 2,
+      "answers": [
+        {"type": "value", "value": 10, "correct": true, "feedback": "Correct: 18,000 m ÷ 1,800 s = 10 m/s."},
+        {"type": "value", "value": 36, "correct": false, "feedback": "That's km/h. Convert to m/s."},
+        {"type": "default", "feedback": "Convert km to m and minutes to seconds, then divide."}
+      ]
+    },
+    {
+      "question": "Which current instruments have a near-IR water vapor band you can use to practise for GXI's 0.91 µm band? (Select all that apply.)",
+      "type": "many_choice",
+      "answers": [
+        {"answer": "FCI on MTG-I1", "correct": true, "feedback": "Yes: VIS0.9 at 0.914 µm, every 10 minutes."},
+        {"answer": "MODIS on Terra and Aqua", "correct": true, "feedback": "Yes: bands at 0.905, 0.936 and 0.940 µm."},
+        {"answer": "OLCI on Sentinel-3", "correct": true, "feedback": "Yes: bands at 0.900 and 0.940 µm."},
+        {"answer": "ABI on GOES-R", "correct": false, "feedback": "No: ABI has no band in the 0.9 µm water vapor region, which is what GXI adds."}
+      ]
+    }
+  ]
+}
