@@ -1,11 +1,12 @@
 from pathlib import Path
+import json
 try:
     from jupyterquiz import display_quiz
 except ImportError:
     display_quiz = None
     print("jupyterquiz is not installed; run  pip install jupyterquiz  to enable the checkpoints.")
 
-QUIZ_FILE = Path("quizzes_ir_highres.json")
+QUIZ_FILE = Path("./quizes/quizzes_ir_highres.json")
 
 
 def quiz(part):

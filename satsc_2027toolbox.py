@@ -2,7 +2,8 @@ import json
 import warnings
 from datetime import datetime, timezone
 from pathlib import Path
-
+from jma_goesread import *
+from oct_nav_uv import *
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.ndimage import uniform_filter, minimum_filter, gaussian_filter
@@ -17,8 +18,8 @@ DATA_DIR = Path("data")
 CASE_FILES = {
     "fire": DATA_DIR / "fire_case.npz",
     "convection": DATA_DIR / "convection_case.npz",   # daytime, for the 3.8 µm reflectance part
-    "fog": DATA_DIR / "fire_case.npz", #"fog_case.npz",                 # night-time
-    "ocean": DATA_DIR / "fire_case.npz", #"ocean_case.npz",             # clear and nearly uniform, for the noise part
+    "fog": DATA_DIR / "fog_case.npz", #"fog_case.npz",                 # night-time
+    "ocean": DATA_DIR / "ocean_case.npz", #"ocean_case.npz",             # clear and nearly uniform, for the noise part
 }
 VIIRS_CSV = DATA_DIR / "fire_case.npz" #"viirs_fires.csv"   # optional: FIRMS VIIRS 375 m active fires for the fire case
 
@@ -87,6 +88,27 @@ def pixel_size_km(lat, lon):
     dy[-1, :] = dy[-2, :]
     return dx, dy
 
+def latlon2pixelarea(lat,lon,lowres=False):
+    #define the geo object
+    if(lowres):
+        geo = geoObject(yscale=-5.6E-5,xscale=5.6E-5,lam0=-75.2)
+    else:
+        geo = geoObject(yscale=-2.8E-5,xscale=2.8E-5,lam0=-75.2)
+    #nav functions here give you nearest x and y location
+    i,j = geo_lonlat2xy(lon,lat,geo,doij=True)
+    i1 = int(i)
+    i2 = i1+1
+    j1 = int(j)
+    j2 = j1+1
+    x1,y1 = geo_ij2xy(i1,j1,x1=geo.xoffset,y1=geo.yoffset,dx=geo.xscale,dy=geo.yscale)
+    x2,y2 = geo_ij2xy(i2,j2,x1=geo.xoffset,y1=geo.yoffset,dx=geo.xscale,dy=geo.yscale)
+    lonx1,latx1 = geo_xy2lonlat(x1,y1,geo)
+    lonx2,latx2 = geo_xy2lonlat(x2,y1,geo)
+    dx = _gc_dist_km(latx2, lonx2, latx1, lonx1)
+    lonx1,latx1 = geo_xy2lonlat(x1,y1,geo)
+    lonx2,latx2 = geo_xy2lonlat(x1,y2,geo)
+    dy = _gc_dist_km(latx2, lonx2, latx1, lonx1)
+    return dx,dy
 
 def geo_vza(lat, lon, subsat_lon=SUBSAT_LON):
     """View zenith angle (degrees) from a geostationary satellite over the equator at subsat_lon."""

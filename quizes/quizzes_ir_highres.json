@@ -10,6 +10,24 @@
       ]
     },
     {
+      "question": "How large (in area) is a 2 km sensor pixel over the Colorado Convention Center?  Input the area in km² to the nearest two-decimal places (Hint, you will need the lat/lon from google maps, which you can apply to the code above).",
+      "type": "numeric",
+      "answers": [
+        {"type": "range", "range": [8.98,9.03], "correct": true, "feedback": "Correct! Note how much larger this is than the nominal 4 km area at NADIR"},
+        {"type": "range", "range": [2.23,2.27], "correct": false, "feedback": "That is the area of the 1-km pixel, check again!"},
+        {"type": "default", "feedback": "Adjust and run lat_point and lon_point for the code above, which you can get from google maps with a right click on the colorado convention center."}
+      ]
+    },
+    {
+      "question": "How large (in area) is a 1 km sensor pixel over the Colorado Convention Center?  Input the area in km² to the nearest two-decimal places.",
+      "type": "numeric",
+      "answers": [
+        {"type": "range", "range": [8.98,9.03], "correct": false, "feedback": "That is the area of the 2-km pixel, check again!"},
+        {"type": "range", "range": [2.23,2.27], "correct": true, "feedback": "Correct!  Notice how much smaller this is than the 2 km sensor!"},
+        {"type": "default", "feedback": "Adjust and run lat_point and lon_point for the code above, which you can get from google maps with a right click on the colorado convention center."}
+      ]
+    },
+    {
       "question": "To simulate a 2 km sensor from 1 km data, why do we average radiance rather than brightness temperature?",
       "type": "multiple_choice",
       "answers": [
@@ -81,12 +99,21 @@
       ]
     },
     {
-      "question": "With the MIR method, FRP = A × (σ / a) × ΔL. For a 1 km² pixel (A = 1e6 m²), a = 3.0e-9 W m-2 sr-1 µm-1 K-4, σ = 5.67e-8 W m-2 K-4, and a radiance excess ΔL = 4 W m-2 sr-1 µm-1, what is the FRP in MW?",
+      "question": "Oh No!  The Colorado Convention Center is on fire!  The outside temperature is 273 K, and the fire is burning at 700 K, what minimum fraction of the pixel would need to burn to be detected by the GOES-R ABI (2 km)? Hint: Use the fire fraction slider in the code above, and adjust for a 3.8 µm temperature > 10 K above the background.",
       "type": "numeric",
-      "precision": 3,
       "answers": [
-        {"type": "range", "range": [74.0, 77.5], "correct": true, "feedback": "Correct: 1e6 × 18.9 × 4 ≈ 75.6e6 W ≈ 76 MW."},
-        {"type": "default", "feedback": "Compute σ / a first (about 18.9), then multiply by A and ΔL, and convert W to MW."}
+        {"type": "range", "range": [1.26E-4,1.98E-4],"correct": true, "feedback": "Correct! Notice how much hotter the 3.8 µm is in the 1 km pixel at this same fraction!"},
+        {"type": "range", "range": [5.02E-4,7.93E-4], "correct": false, "feedback": "Double check the readout below, note the SLIDER is the 1 km pixel fraction!"},
+        {"type": "default", "feedback": "Use the fire fraction slider above, and ensure the background temperature and fire temperature are set correctly!"}
+      ]
+    },
+    {
+      "question": "Given the above 2 km sensor pixel fraction, about how much area in the pixel is burning in km² to the nearest 5 decimal places? Hint: Multiply the number above by the area of the 2 km sensor pixel from the previous quiz.",
+      "type": "numeric",
+      "answers": [
+        {"type": "range", "range": [11.3E-4,17.84E-4],"correct": true, "feedback": "Correct! An interesting note is the Colorado Convention Center is ~0.2 km².  The 10 K detection fraction for the 1 km sensor pixel is only 0.000158, or ~0.000358 km² burned!"},
+        {"type": "range", "range": [2.83E-4,4.45E-4], "correct": false, "feedback": "Double check that you are using the 2 km area, not the 1 km area when multiplying by the fraction!"},
+        {"type": "default", "feedback": "Recall the 2 km pixel is 9.01 km² in area, and multiply by the pixel fraction above"}
       ]
     }
   ],
